@@ -36,35 +36,87 @@ int readLine(char buffer[], int size)
     return 1;
 }
 
-void printExpense(struct expense e)
-{
-    printf("%-15s %8.2f\n", e.category, e.amount);
-}
-
 int main()
 {
-    struct expense list[3];
-    double total = 0;
+    struct expense list[MAX_EXPENSES];
+    int choice = -1;
+    int count = 0;
+    int nextId = 1;
+    char line[50];
 
-    for (int i = 0; i < 3; i++)
+    while (choice != 0)
     {
-        printf("Expense %d category: ", i + 1);
-        scanf("%19s", list[i].category);
+        printf("\n--- EXPENSE TRACKER ---\n");
+        printf("1. Add expenses\n");
+        printf("2. View all expenses\n");
+        printf("0. Exit\n");
+        printf("> Choose: ");
 
-        printf("Expense %d amount: ", i + 1);
-        scanf("%lf", &list[i].amount);
+        if (!readLine(line, sizeof(line)))
+        {
+            break;
+        }
+
+        if (sscanf(line, "%d", &choice) != 1)
+        {
+            choice = -1;
+        }
+
+        if (choice == 1)
+        {
+            if (count >= MAX_EXPENSES)
+            {
+                printf("LIST IS FULL\n");
+            }
+
+            else
+            {
+                list[count].id = nextId;
+
+                printf("Date (YYYY-MM-DD) : ");
+                readLine(list[count].date, sizeof(list[count].date));
+
+                printf("Category: ");
+                readLine(list[count].category, sizeof(list[count].category));
+
+                printf("Amount: ");
+                readLine(line, sizeof(line));
+                list[count].amount = 0;
+                sscanf(line, "%lf", &list[count].amount);
+
+                printf("Note: ");
+                readLine(list[count].note, sizeof(list[count].note));
+
+                nextId++;
+                count++;
+                printf("Expenses added!\n");
+            }
+        }
+
+        else if (choice == 2)
+        {
+            if (count == 0)
+            {
+                printf("**NO EXPENSES YET***");
+            }
+
+            else
+            {
+                printf("\n %-4s %-12s %-21s %10s %s\n", "ID", "Date", "Category", "Amount", "Note");
+                printf("-----------------------------------------------------------\n");
+
+                for (int i = 0; i < count; i++)
+                {
+                    printf("%-4d %-12s %-21s %10.2lf  %s\n", list[i].id, list[i].date, list[i].category, list[i].amount, list[i].note);
+                }
+            }
+        }
+
+        else if (choice != 0)
+        {
+            printf("Invalid choice, Try again\n");
+        }
     }
-
-    printf("\n--- ALL EXPENSES ---\n");
-
-    for (int i = 0; i < 3; i++)
-    {
-        printExpense(list[i]);
-        total += list[i].amount;
-    }
-
-    printf("--------------------\n");
-    printf("%-15s %8.2f\n", "TOTAL", total);
-
+    printf("Goodbye!\n");
     return 0;
 }
