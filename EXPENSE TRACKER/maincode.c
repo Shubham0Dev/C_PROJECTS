@@ -1,10 +1,40 @@
 #include <stdio.h>
+#include <string.h>
+
+#define MAX_EXPENSES 100
 
 struct expense
 {
+    int id;
+    char date[11];
     char category[20];
     double amount;
+    char note[50];
 };
+
+int readLine(char buffer[], int size)
+{
+    if (fgets(buffer, size, stdin) == NULL)
+    {
+        buffer[0] = '\0';
+        return 0;
+    }
+
+    int len = strlen(buffer);
+
+    if (len > 0 && buffer[len - 1] == '\n')
+    {
+        buffer[len - 1] = '\0';
+    }
+    else
+    {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
+    }
+
+    return 1;
+}
 
 void printExpense(struct expense e)
 {
