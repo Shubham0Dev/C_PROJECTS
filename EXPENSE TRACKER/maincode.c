@@ -36,6 +36,45 @@ int readLine(char buffer[], int size)
     return 1;
 }
 
+int isValidDate(const char date[])
+{
+    if (strlen(date) != 10)
+    {
+        return 0;
+    }
+
+    for (int i; i < 10; i++)
+    {
+        if (i == 4 || i == 7)
+        {
+            if (date[i] != '-')
+            {
+                return 0;
+            }
+        }
+
+        else if (date[i] < '0' || date[i] > 9)
+        {
+            return 0;
+        }
+    }
+
+    int month = (date[5] - '0') * 10 + (date[6] - '0');
+    int day = (date[8] - '0') * 10 + (date[9] - '0');
+
+    if (month < 1 || month > 12)
+    {
+        return 0;
+    }
+
+    if (day < 1 || day > 31)
+    {
+        return 0;
+    }
+
+    return 1;
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
