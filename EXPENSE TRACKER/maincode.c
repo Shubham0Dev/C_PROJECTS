@@ -139,6 +139,41 @@ double readAmount(void)
     }
 }
 
+int addExpense(struct expense list[], int count, int id)
+{
+    struct expense e;
+    double amount;
+
+    e.id = id;
+
+    if (!readDate(e.date, sizeof(e.date)))
+    {
+        return 0;
+    }
+
+    if (!readText("Category: ", e.category, sizeof(e.category)))
+    {
+        return 0;
+    }
+
+    amount = readAmount();
+    if (amount < 0)
+    {
+        return 0;
+    }
+
+    e.amount = amount;
+
+    printf("Note (Optional) : ");
+    if (!readLine(e.note, sizeof(e.note)))
+    {
+        return 0;
+    }
+
+    list[count] = e;
+    return 1;
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
