@@ -203,6 +203,23 @@ void printMenu(void)
     printf("> Choose: ");
 }
 
+int readChoice(void)
+{
+    int line[50];
+    int choice;
+    if (!readLine(line, sizeof(line)))
+    {
+        return 0;
+    }
+
+    if (sscanf(line, "%d", &choice) != 1)
+    {
+        return -1;
+    }
+
+    return choice;
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
