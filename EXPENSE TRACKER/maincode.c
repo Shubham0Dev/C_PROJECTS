@@ -174,6 +174,26 @@ int addExpense(struct expense list[], int count, int id)
     return 1;
 }
 
+void viewExpenses(const struct expense list[], int count)
+{
+    if (count == 0)
+    {
+        printf("**NO EXPENSES YET***");
+    }
+
+    else
+    {
+        printf("\n %-4s %-12s %-21s %10s %s\n", "ID", "Date", "Category", "Amount", "Note");
+        printf("-----------------------------------------------------------\n");
+
+        for (int i = 0; i < count; i++)
+        {
+            printf("%-4d %-12s %-21s %10.2lf  %s\n", list[i].id, list[i].date, list[i].category, list[i].amount, list[i].note);
+        }
+    }
+    printf("Total expenses : %d", count);
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
