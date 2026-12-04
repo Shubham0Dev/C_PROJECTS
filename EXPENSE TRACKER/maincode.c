@@ -194,6 +194,15 @@ void viewExpenses(const struct expense list[], int count)
     printf("Total expenses : %d", count);
 }
 
+void printMenu(void)
+{
+    printf("\n--- EXPENSE TRACKER ---\n");
+    printf("1. Add expenses\n");
+    printf("2. View all expenses\n");
+    printf("0. Exit\n");
+    printf("> Choose: ");
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
