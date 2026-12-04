@@ -43,7 +43,7 @@ int isValidDate(const char date[])
         return 0;
     }
 
-    for (int i; i < 10; i++)
+    for (int i = 0; i < 10; i++)
     {
         if (i == 4 || i == 7)
         {
@@ -111,7 +111,7 @@ int readDate(char date[], int size)
             return 1;
         }
 
-        printf("Invalid date. Example: 20226-12-05\n");
+        printf("Invalid date. Example: 2026-12-05\n");
     }
 }
 
@@ -123,7 +123,7 @@ double readAmount(void)
 
     while (1)
     {
-        printf("Amount: \n");
+        printf("Amount: ");
 
         if (!readLine(line, sizeof(line)))
         {
@@ -205,7 +205,7 @@ void printMenu(void)
 
 int readChoice(void)
 {
-    int line[50];
+    char line[50];
     int choice;
     if (!readLine(line, sizeof(line)))
     {
@@ -226,25 +226,11 @@ int main()
     int choice = -1;
     int count = 0;
     int nextId = 1;
-    char line[50];
 
     while (choice != 0)
     {
-        printf("\n--- EXPENSE TRACKER ---\n");
-        printf("1. Add expenses\n");
-        printf("2. View all expenses\n");
-        printf("0. Exit\n");
-        printf("> Choose: ");
-
-        if (!readLine(line, sizeof(line)))
-        {
-            break;
-        }
-
-        if (sscanf(line, "%d", &choice) != 1)
-        {
-            choice = -1;
-        }
+        printMenu();
+        choice = readChoice();
 
         if (choice == 1)
         {
@@ -253,47 +239,23 @@ int main()
                 printf("LIST IS FULL\n");
             }
 
-            else
+            else if (addExpense(list, count, nextId))
             {
-                list[count].id = nextId;
-
-                printf("Date (YYYY-MM-DD) : ");
-                readLine(list[count].date, sizeof(list[count].date));
-
-                printf("Category: ");
-                readLine(list[count].category, sizeof(list[count].category));
-
-                printf("Amount: ");
-                readLine(line, sizeof(line));
-                list[count].amount = 0;
-                sscanf(line, "%lf", &list[count].amount);
-
-                printf("Note: ");
-                readLine(list[count].note, sizeof(list[count].note));
-
                 nextId++;
                 count++;
                 printf("Expenses added!\n");
+            }
+
+            else
+            {
+                printf("\nInput ended. Exiting.\n");
+                choice = 0;
             }
         }
 
         else if (choice == 2)
         {
-            if (count == 0)
-            {
-                printf("**NO EXPENSES YET***");
-            }
-
-            else
-            {
-                printf("\n %-4s %-12s %-21s %10s %s\n", "ID", "Date", "Category", "Amount", "Note");
-                printf("-----------------------------------------------------------\n");
-
-                for (int i = 0; i < count; i++)
-                {
-                    printf("%-4d %-12s %-21s %10.2lf  %s\n", list[i].id, list[i].date, list[i].category, list[i].amount, list[i].note);
-                }
-            }
+            viewExpenses(list, count);
         }
 
         else if (choice != 0)
@@ -301,6 +263,7 @@ int main()
             printf("Invalid choice, Try again\n");
         }
     }
+
     printf("Goodbye!\n");
     return 0;
 }
