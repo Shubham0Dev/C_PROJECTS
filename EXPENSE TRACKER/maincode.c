@@ -115,6 +115,30 @@ int readDate(char date[], int size)
     }
 }
 
+double readAmount(void)
+{
+    char line[50];
+    double value;
+    char extra;
+
+    while (1)
+    {
+        printf("Amount: \n");
+
+        if (!readLine(line, sizeof(line)))
+        {
+            return -1;
+        }
+
+        if (sscanf(line, "%lf %c", &value, &extra) == 1 && value > 0 && value < 1000000000)
+        {
+            return value;
+        }
+
+        printf("Invalid amount. Enter a positive or a valid number, e.g. 120.5\n");
+    }
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
