@@ -53,7 +53,7 @@ int isValidDate(const char date[])
             }
         }
 
-        else if (date[i] < '0' || date[i] > 9)
+        else if (date[i] < '0' || date[i] > '9')
         {
             return 0;
         }
@@ -73,6 +73,26 @@ int isValidDate(const char date[])
     }
 
     return 1;
+}
+
+int readText(const char prompt[], char buffer[], int size)
+{
+    while (1)
+    {
+        printf("%s", prompt);
+
+        if (!readLine(buffer, size))
+        {
+            return 0;
+        }
+
+        if (buffer[0] != '\0')
+        {
+            return 1;
+        }
+
+        printf("This cannot be empty.\n");
+    }
 }
 
 int main()
