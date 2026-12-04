@@ -95,6 +95,26 @@ int readText(const char prompt[], char buffer[], int size)
     }
 }
 
+int readDate(char date[], int size)
+{
+    while (1)
+    {
+        printf("Date (YYYY-MM-DD) : ");
+
+        if (!readLine(date, size))
+        {
+            return 0;
+        }
+
+        if (isValidDate(date))
+        {
+            return 1;
+        }
+
+        printf("Invalid date. Example: 20226-12-05\n");
+    }
+}
+
 int main()
 {
     struct expense list[MAX_EXPENSES];
