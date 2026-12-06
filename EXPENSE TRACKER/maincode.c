@@ -59,15 +59,23 @@ int isValidDate(const char date[])
         }
     }
 
+    int year = (date[0] - '0') * 1000 + (date[1] - '0') * 100 + (date[2] - '0') * 10 + (date[3] - '0');
     int month = (date[5] - '0') * 10 + (date[6] - '0');
     int day = (date[8] - '0') * 10 + (date[9] - '0');
 
-    if (month < 1 || month > 12)
+    if (year < 1 || year > 2100 || month < 1 || month > 12)
     {
         return 0;
     }
 
-    if (day < 1 || day > 31)
+    int daysInMonth[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+    {
+        daysInMonth[1] = 29;
+    }
+
+    if (day < 1 || day > daysInMonth[month - 1])
     {
         return 0;
     }
