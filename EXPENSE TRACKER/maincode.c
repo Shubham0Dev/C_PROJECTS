@@ -158,6 +158,24 @@ void removePipes(char text[])
     }
 }
 
+int saveExpenses(const struct expense list[], int count)
+{
+    FILE *fp = fopen(FILE_NAME, "w");
+
+    if (fp == NULL)
+    {
+        return 0;
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        fprintf(fp, "%d|%s|%s|%.2f|%s\n", list[i].id, list[i].date, list[i].category, list[i].amount, list[i].note);
+    }
+
+    fclose(fp);
+    return 1;
+}
+
 int addExpense(struct expense list[], int count, int id)
 {
     struct expense e;
