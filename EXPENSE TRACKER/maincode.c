@@ -176,6 +176,38 @@ int saveExpenses(const struct expense list[], int count)
     return 1;
 }
 
+int loadExpenses(struct expense list[], int max)
+{
+    FILE *fp = fopen(FILE_NAME, "r");
+
+    if (fp == NULL)
+    {
+        return 0;
+    }
+
+    int count = 0;
+    char line[200];
+
+    while (count < max && fgets(line, sizeof(line), fp) != NULL)
+    {
+        struct expense e;
+        e.note[0] = '\0';
+
+        int n = sscanf(line, "%d|%10[^|]|%19[^|]|%lf|%49[^\n]", &e.id, e.date, e.category, &e.amount, e.note);
+
+        e.note[strcspn(e.note, "\r\n")] = '\0';
+
+        if (n >= 4 && isValidDate(e.date) && e.amount > 0)
+        {
+            list[count] = e;
+            count++;
+        }
+    }
+
+    fclose(fp);
+    return count;
+}
+
 int addExpense(struct expense list[], int count, int id)
 {
     struct expense e;
