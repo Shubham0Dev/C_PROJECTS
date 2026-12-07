@@ -2,7 +2,7 @@
 #include <string.h>
 
 #define MAX_EXPENSES 100
-
+#define FILE_NAME "expenses.txt"
 struct expense
 {
     int id;
@@ -144,6 +144,17 @@ double readAmount(void)
         }
 
         printf("Invalid amount. Enter a positive or a valid number, e.g. 120.5\n");
+    }
+}
+
+void removePipes(char text[])
+{
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        if (text[i] == '|')
+        {
+            text[i] = ' ';
+        }
     }
 }
 
