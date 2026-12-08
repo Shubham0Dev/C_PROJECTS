@@ -208,6 +208,21 @@ int loadExpenses(struct expense list[], int max)
     return count;
 }
 
+int getNextId(const struct expense list[], int count)
+{
+    int max = 0;
+
+    for (int i = 0; i < count; i++)
+    {
+        if (list[i].id > max)
+        {
+            max = list[i].id;
+        }
+
+        return max + 1;
+    }
+}
+
 int addExpense(struct expense list[], int count, int id)
 {
     struct expense e;
