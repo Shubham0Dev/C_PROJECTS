@@ -239,6 +239,7 @@ int addExpense(struct expense list[], int count, int id)
     {
         return 0;
     }
+    removePipes(e.category);
 
     amount = readAmount();
     if (amount < 0)
@@ -253,6 +254,7 @@ int addExpense(struct expense list[], int count, int id)
     {
         return 0;
     }
+    removePipes(e.note);
 
     list[count] = e;
     return 1;
