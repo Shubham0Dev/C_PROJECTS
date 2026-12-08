@@ -310,8 +310,10 @@ int main()
 {
     struct expense list[MAX_EXPENSES];
     int choice = -1;
-    int count = 0;
-    int nextId = 1;
+    int count = loadExpenses(list, MAX_EXPENSES);
+    int nextId = getNextId(list, count);
+
+    printf("Loaded %d expenses from %s\n", count, FILE_NAME);
 
     while (choice != 0)
     {
@@ -329,7 +331,16 @@ int main()
             {
                 nextId++;
                 count++;
-                printf("Expenses added!\n");
+
+                if (saveExpenses(list, count))
+                {
+                    printf("Expense added!\n");
+                }
+
+                else
+                {
+                    printf("Expense added, but could not save the file.");
+                }
             }
 
             else
