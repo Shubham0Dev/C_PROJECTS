@@ -218,9 +218,8 @@ int getNextId(const struct expense list[], int count)
         {
             max = list[i].id;
         }
-
-        return max + 1;
     }
+    return max + 1;
 }
 
 int addExpense(struct expense list[], int count, int id)
@@ -269,7 +268,7 @@ void viewExpenses(const struct expense list[], int count)
 
     else
     {
-        printf("\n %-4s %-12s %-21s %10s %s\n", "ID", "Date", "Category", "Amount", "Note");
+        printf("\n%-4s %-12s %-21s %10s  %s\n", "ID", "Date", "Category", "Amount", "Note");
         printf("-----------------------------------------------------------\n");
 
         for (int i = 0; i < count; i++)
