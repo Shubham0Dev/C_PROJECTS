@@ -289,6 +289,26 @@ void viewExpenses(const struct expense list[], int count)
     printf("Total expenses : %d", count);
 }
 
+int readId(void)
+{
+    char line[50];
+    int id;
+
+    printf("Enter expense ID: ");
+
+    if (!readLine(line, sizeof(line)))
+    {
+        return -1;
+    }
+
+    if (sscanf(line, "%d", &id) != 1)
+    {
+        return -1;
+    }
+
+    return id;
+}
+
 void printMenu(void)
 {
     printf("\n--- EXPENSE TRACKER ---\n");
