@@ -365,6 +365,14 @@ int deleteExpense(struct expense list[], int count)
     return count - 1;
 }
 
+void toLowerText(char text[])
+{
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        text[i] = tolower((unsigned char)text[i]);
+    }
+}
+
 void printMenu(void)
 {
     printf("\n--- EXPENSE TRACKER ---\n");
