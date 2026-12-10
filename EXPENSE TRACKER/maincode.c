@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 #define MAX_EXPENSES 100
 #define FILE_NAME "expenses.txt"
@@ -284,6 +285,8 @@ void printMenu(void)
     printf("\n--- EXPENSE TRACKER ---\n");
     printf("1. Add expenses\n");
     printf("2. View all expenses\n");
+    printf("3. Search by category\n");
+    printf("4. Delete expense\n");
     printf("0. Exit\n");
     printf("> Choose: ");
 }
