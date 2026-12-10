@@ -322,6 +322,49 @@ int findIndexById(const struct expense list[], int count, int id)
     return -1;
 }
 
+int deleteExpense(struct expense list[], int count)
+{
+    char answer[10];
+
+    if (count == 0)
+    {
+        printf("Nothing to delete.\n");
+        return count;
+    }
+
+    viewExpenses(list, count);
+
+    int id = readId();
+    int index = findIndexById(list, count, id);
+
+    if (index == -1)
+    {
+        printf("No expense with that ID.\n");
+        return count;
+    }
+
+    printf("You are about to delete:\n");
+    printTableHeader();
+    printRow(list[index]);
+
+    printf("Do you want to delete this expense (y/n): ");
+
+    if (!readLine(answer, sizeof(answer)) || (answer[0] != 'y' && answer[0] != 'Y'))
+    {
+        printf("Canceled.\n");
+        return count;
+    }
+
+    for (int i = index; i < count - 1; i++)
+    {
+        list[i] = list[i + 1];
+    }
+
+    printf("Expense deleted.\n");
+
+    return count - 1;
+}
+
 void printMenu(void)
 {
     printf("\n--- EXPENSE TRACKER ---\n");
