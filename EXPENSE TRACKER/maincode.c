@@ -278,7 +278,6 @@ void viewExpenses(const struct expense list[], int count)
         printf("**NO EXPENSES YET***");
     }
 
-    printf("\n");
     printTableHeader();
 
     for (int i = 0; i < count; i++)
@@ -388,15 +387,15 @@ void searchExpenses(const struct expense list[], int count)
 
     for (int i = 0; i < count; i++)
     {
-        char category;
+        char category[20];
         strcpy(category, list[i].category);
         toLowerText(category);
 
-        if (strstr(keyword, category) != NULL)
+        if (strstr(category, keyword) != NULL)
         {
             if (found == 0)
             {
-                print("\n");
+                printf("\n");
                 printTableHeader();
             }
 
@@ -492,12 +491,12 @@ int main()
             viewExpenses(list, count);
         }
 
-        else if (choice = 3)
+        else if (choice == 3)
         {
             searchExpenses(list, count);
         }
 
-        else if (choice = 4)
+        else if (choice == 4)
         {
             int newCount = deleteExpense(list, count);
 
