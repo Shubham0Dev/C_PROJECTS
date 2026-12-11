@@ -373,6 +373,48 @@ void toLowerText(char text[])
     }
 }
 
+void searchExpenses(const struct expense list[], int count)
+{
+    char keyword[20];
+    int found = 0;
+    double total = 0;
+
+    if (!readText("Category to search: ", keyword, sizeof(keyword)))
+    {
+        return;
+    }
+
+    toLowerText(keyword);
+
+    for (int i = 0; i < count; i++)
+    {
+        char category;
+        strcpy(category, list[i].category);
+        toLowerText(category);
+
+        if (strstr(keyword, category) != NULL)
+        {
+            if (found == 0)
+            {
+                print("\n");
+                printTableHeader();
+            }
+
+            printRow(list[i]);
+            found++;
+            total += list[i].amount;
+        }
+    }
+
+    if (found == 0)
+    {
+        printf("No expenses found for thar category. \n");
+    }
+
+    else
+        printf("\n Found %d expenses, total amount: %.2f", found, total);
+}
+
 void printMenu(void)
 {
     printf("\n--- EXPENSE TRACKER ---\n");
