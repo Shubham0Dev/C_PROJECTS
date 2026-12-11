@@ -492,6 +492,31 @@ int main()
             viewExpenses(list, count);
         }
 
+        else if (choice = 3)
+        {
+            searchExpenses(list, count);
+        }
+
+        else if (choice = 4)
+        {
+            int newCount = deleteExpense(list, count);
+
+            if (newCount != count)
+            {
+                count = newCount;
+
+                if (saveExpenses(list, count))
+                {
+                    printf("Changes saved.\n");
+                }
+
+                else
+                {
+                    printf("could not be save the file.\n");
+                }
+            }
+        }
+
         else if (choice != 0)
         {
             printf("Invalid choice, Try again\n");
