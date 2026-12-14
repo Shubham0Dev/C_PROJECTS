@@ -437,6 +437,77 @@ int equalIgnoreCase(const char a[], const char b[])
     return a[i] == b[i];
 }
 
+void showtotal(const struct expense list[], int count)
+{
+    struct categoryTotal cats[MAX_EXPENSES];
+    int catcount = 0;
+    double grand = 0;
+    int biggest = 0;
+
+    if (count == 0)
+    {
+        printf("No expenses added yet.\n");
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        int found = -1;
+
+        for (int j = 0; j < catcount; j++)
+        {
+            if (equalIgnoreCase(cats[j].name, list[j].category))
+            {
+                found = j;
+                break;
+            }
+        }
+
+        if (found == -1)
+        {
+            strcpy(cats[catcount].name, list[i].category);
+            cats[catcount].count = 0;
+            cats[catcount].total = 0;
+            found = catcount;
+            catcount++;
+        }
+
+        cats[found].count++;
+        cats[found].total += list[i].amount;
+        grand += list[i].amount;
+
+        if (list[i].amount > list[biggest].amount)
+        {
+            biggest = i;
+        }
+    }
+
+    printf("\n--- TOTALS ---\n");
+    printf("%-15s %5s %10s %6s\n", "CATEGORY", "COUNT", "TOTAL", "SHARE");
+
+    for (int j = 0; j < catcount; j++)
+    {
+        double share = cats[j].total / grand;
+        int percent = (int)(share * 100 + 0.5);
+        int filled = (int)(share * 20 + 0.5);
+
+        printf("%-15s %5d %10d %5%%  ", cats[j].name, cats[j].count, cats[j].total, percent);
+
+        for (int k = 0; k < 20; k++)
+        {
+            printf(k < filled ? "#" : ".");
+        }
+
+        print("\n");
+    }
+
+    printf("------------------------------------------------------------\n");
+    printf("%-15s %5d %10.2f\n", "TOTAL", count, grand);
+
+    printf("\nAvarage per expense: %.2f", grand / count);
+
+    printf("Biggest expense ID %d, %.2f (%s)\n", list[biggest].id, list[biggest].amount, list[biggest].category);
+}
+
 void printMenu(void)
 {
     printf("\n--- EXPENSE TRACKER ---\n");
