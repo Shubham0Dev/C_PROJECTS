@@ -515,6 +515,7 @@ void printMenu(void)
     printf("2. View all expenses\n");
     printf("3. Search by category\n");
     printf("4. Delete expense\n");
+    printf("5. Show total\n");
     printf("0. Exit\n");
     printf("> Choose: ");
 }
