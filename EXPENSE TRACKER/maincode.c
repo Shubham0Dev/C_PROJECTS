@@ -611,6 +611,11 @@ int main()
             }
         }
 
+        else if (choice == 5)
+        {
+            showtotal(list, count);
+        }
+
         else if (choice != 0)
         {
             printf("Invalid choice, Try again\n");
