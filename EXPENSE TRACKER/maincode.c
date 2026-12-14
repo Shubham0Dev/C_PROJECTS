@@ -13,6 +13,13 @@ struct expense
     char note[50];
 };
 
+struct categoryTotal
+{
+    char name[20];
+    int count;
+    double total;
+};
+
 int readLine(char buffer[], int size)
 {
     if (fgets(buffer, size, stdin) == NULL)
@@ -412,6 +419,22 @@ void searchExpenses(const struct expense list[], int count)
 
     else
         printf("\n Found %d expenses, total amount: %.2f", found, total);
+}
+
+int equalIgnoreCase(const char a[], const char b[])
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0')
+    {
+        if (tolower((unsigned char)a[i]) != tolower((unsigned char)b[i]))
+        {
+            return 0;
+        }
+        i++;
+    }
+
+    return a[i] == b[i];
 }
 
 void printMenu(void)
