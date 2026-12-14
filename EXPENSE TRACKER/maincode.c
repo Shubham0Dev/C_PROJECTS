@@ -283,6 +283,7 @@ void viewExpenses(const struct expense list[], int count)
     if (count == 0)
     {
         printf("**NO EXPENSES YET***");
+        return;
     }
 
     printTableHeader();
@@ -447,6 +448,7 @@ void showtotal(const struct expense list[], int count)
     if (count == 0)
     {
         printf("No expenses added yet.\n");
+        return;
     }
 
     for (int i = 0; i < count; i++)
@@ -455,7 +457,7 @@ void showtotal(const struct expense list[], int count)
 
         for (int j = 0; j < catcount; j++)
         {
-            if (equalIgnoreCase(cats[j].name, list[j].category))
+            if (equalIgnoreCase(cats[j].name, list[i].category))
             {
                 found = j;
                 break;
@@ -490,20 +492,20 @@ void showtotal(const struct expense list[], int count)
         int percent = (int)(share * 100 + 0.5);
         int filled = (int)(share * 20 + 0.5);
 
-        printf("%-15s %5d %10d %5%%  ", cats[j].name, cats[j].count, cats[j].total, percent);
+        printf("%-15s %5d %10.2f %5d%%  ", cats[j].name, cats[j].count, cats[j].total, percent);
 
         for (int k = 0; k < 20; k++)
         {
             printf(k < filled ? "#" : ".");
         }
 
-        print("\n");
+        printf("\n");
     }
 
     printf("------------------------------------------------------------\n");
     printf("%-15s %5d %10.2f\n", "TOTAL", count, grand);
 
-    printf("\nAvarage per expense: %.2f", grand / count);
+    printf("\nAverage per expense: %.2f\n", grand / count);
 
     printf("Biggest expense ID %d, %.2f (%s)\n", list[biggest].id, list[biggest].amount, list[biggest].category);
 }
