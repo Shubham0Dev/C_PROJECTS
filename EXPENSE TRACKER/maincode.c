@@ -212,6 +212,14 @@ int ensureCapacity(struct expenseList *list)
     return 1;
 }
 
+void freeList(struct expenseList *list)
+{
+    free(list->item);
+    list->item = NULL;
+    list->capacity = 0;
+    list->count = 0;
+}
+
 int saveExpenses(const struct expense list[], int count)
 {
     FILE *fp = fopen(FILE_NAME, "w");
