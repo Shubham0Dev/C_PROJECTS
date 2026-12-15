@@ -176,6 +176,21 @@ void removePipes(char text[])
     }
 }
 
+int initList(struct expenseList *list)
+{
+    list->item = malloc(INITIAL_CAPACITY * sizeof(struct expense));
+    list->count = 0;
+    list->capacity = INITIAL_CAPACITY;
+
+    if (list->item == NULL)
+    {
+        list->capacity = 0;
+        return 0;
+    }
+
+    return 1;
+}
+
 int saveExpenses(const struct expense list[], int count)
 {
     FILE *fp = fopen(FILE_NAME, "w");
