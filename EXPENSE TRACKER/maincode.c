@@ -220,7 +220,7 @@ void freeList(struct expenseList *list)
     list->count = 0;
 }
 
-int saveExpenses(const struct expense list[], int count)
+int saveExpenses(const struct expenseList *list)
 {
     FILE *fp = fopen(FILE_NAME, "w");
 
@@ -229,9 +229,10 @@ int saveExpenses(const struct expense list[], int count)
         return 0;
     }
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < list->count; i++)
     {
-        fprintf(fp, "%d|%s|%s|%.2f|%s\n", list[i].id, list[i].date, list[i].category, list[i].amount, list[i].note);
+        const struct expense *e = &list->item[i];
+        fprintf(fp, "%d|%s|%s|%.2f|%s\n", e->id, e->date, e->category, e->amount, e->note);
     }
 
     fclose(fp);
