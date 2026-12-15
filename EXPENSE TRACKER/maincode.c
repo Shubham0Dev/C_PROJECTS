@@ -1,9 +1,12 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 
 #define MAX_EXPENSES 100
 #define FILE_NAME "expenses.txt"
+#define INITIAL_CAPACITY 4
+
 struct expense
 {
     int id;
@@ -18,6 +21,13 @@ struct categoryTotal
     char name[20];
     int count;
     double total;
+};
+
+struct expenseList
+{
+    struct expense *item;
+    int count;
+    int capacity;
 };
 
 int readLine(char buffer[], int size)
