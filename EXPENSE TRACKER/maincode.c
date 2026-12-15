@@ -191,6 +191,27 @@ int initList(struct expenseList *list)
     return 1;
 }
 
+int ensureCapacity(struct expenseList *list)
+{
+    if (list->count < list->capacity)
+    {
+        return 1;
+    }
+
+    int newCapacity = list->capacity * 2;
+    struct expense *bigger = realloc(list->item, newCapacity * sizeof(struct expense));
+
+    if (bigger == NULL)
+    {
+        return 0;
+    }
+
+    list->item = bigger;
+    list->capacity = newCapacity;
+
+    return 1;
+}
+
 int saveExpenses(const struct expense list[], int count)
 {
     FILE *fp = fopen(FILE_NAME, "w");
