@@ -289,7 +289,7 @@ int getNextId(const struct expenseList *list)
     return max + 1;
 }
 
-int addExpense(struct expense list[], int count, int id)
+int addExpense(struct expenseList *list, int id)
 {
     struct expense e;
     double amount;
@@ -322,7 +322,8 @@ int addExpense(struct expense list[], int count, int id)
     }
     removePipes(e.note);
 
-    list[count] = e;
+    list->item[list->count] = e;
+    list->count++;
     return 1;
 }
 
