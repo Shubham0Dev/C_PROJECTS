@@ -376,11 +376,11 @@ int readId(void)
     return id;
 }
 
-int findIndexById(const struct expense list[], int count, int id)
+int findIndexById(const struct expenseList *list, int id)
 {
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < list->count; i++)
     {
-        if (list[i].id == id)
+        if (list->item[i].id == id)
         {
             return i;
         }
