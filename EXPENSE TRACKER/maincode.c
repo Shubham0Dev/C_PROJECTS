@@ -605,12 +605,25 @@ int readChoice(void)
 
 int main()
 {
-    struct expense list[MAX_EXPENSES];
+    struct expenseList list;
     int choice = -1;
-    int count = loadExpenses(list, MAX_EXPENSES);
-    int nextId = getNextId(list, count);
 
-    printf("Loaded %d expenses from %s\n", count, FILE_NAME);
+    if (!initList(&list))
+    {
+        printf("Out of memory. \n");
+        return 1;
+    }
+
+    if (!loadExpenses(&list))
+    {
+        printf("Out of memory, while loading.\n");
+        freeList(&list);
+        return 1;
+    }
+
+    int nextId = getNextId(&list);
+
+    printf("Loaded %d expenses from %s\n", list.count, FILE_NAME);
 
     while (choice != 0)
     {
@@ -619,17 +632,13 @@ int main()
 
         if (choice == 1)
         {
-            if (count >= MAX_EXPENSES)
-            {
-                printf("LIST IS FULL\n");
-            }
+            int result = addExpense(&list, nextId);
 
-            else if (addExpense(list, count, nextId))
+            if (result == 1)
             {
                 nextId++;
-                count++;
 
-                if (saveExpenses(list, count))
+                if (saveExpenses(&list))
                 {
                     printf("Expense added!\n");
                 }
@@ -640,7 +649,7 @@ int main()
                 }
             }
 
-            else
+            else if (result == 0)
             {
                 printf("\nInput ended. Exiting.\n");
                 choice = 0;
@@ -649,23 +658,19 @@ int main()
 
         else if (choice == 2)
         {
-            viewExpenses(list, count);
+            viewExpenses(&list);
         }
 
         else if (choice == 3)
         {
-            searchExpenses(list, count);
+            searchExpenses(&list);
         }
 
         else if (choice == 4)
         {
-            int newCount = deleteExpense(list, count);
-
-            if (newCount != count)
+            if (deleteExpense(&list))
             {
-                count = newCount;
-
-                if (saveExpenses(list, count))
+                if (saveExpenses(&list))
                 {
                     printf("Changes saved.\n");
                 }
@@ -679,7 +684,7 @@ int main()
 
         else if (choice == 5)
         {
-            showtotal(list, count);
+            showtotal(&list);
         }
 
         else if (choice != 0)
