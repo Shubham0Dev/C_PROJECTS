@@ -275,15 +275,15 @@ int loadExpenses(struct expenseList *list)
     return 1;
 }
 
-int getNextId(const struct expense list[], int count)
+int getNextId(const struct expenseList *list)
 {
     int max = 0;
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < list->count; i++)
     {
-        if (list[i].id > max)
+        if (list->item[i].id > max)
         {
-            max = list[i].id;
+            max = list->item[i].id;
         }
     }
     return max + 1;
