@@ -499,26 +499,27 @@ int equalIgnoreCase(const char a[], const char b[])
     return a[i] == b[i];
 }
 
-void showtotal(const struct expense list[], int count)
+void showtotal(const struct expenseList *list)
 {
-    struct categoryTotal cats[MAX_EXPENSES];
-    int catcount = 0;
-    double grand = 0;
-    int biggest = 0;
-
-    if (count == 0)
+    if (list->count == 0)
     {
         printf("No expenses added yet.\n");
         return;
     }
 
-    for (int i = 0; i < count; i++)
+    struct categoryTotal *cats = malloc(list->count * sizeof(struct categoryTotal));
+
+    int catcount = 0;
+    double grand = 0;
+    int biggest = 0;
+
+    for (int i = 0; i < list->count; i++)
     {
         int found = -1;
 
         for (int j = 0; j < catcount; j++)
         {
-            if (equalIgnoreCase(cats[j].name, list[i].category))
+            if (equalIgnoreCase(cats[j].name, list->item[i].category))
             {
                 found = j;
                 break;
@@ -527,7 +528,7 @@ void showtotal(const struct expense list[], int count)
 
         if (found == -1)
         {
-            strcpy(cats[catcount].name, list[i].category);
+            strcpy(cats[catcount].name, list->item[i].category);
             cats[catcount].count = 0;
             cats[catcount].total = 0;
             found = catcount;
@@ -535,10 +536,10 @@ void showtotal(const struct expense list[], int count)
         }
 
         cats[found].count++;
-        cats[found].total += list[i].amount;
-        grand += list[i].amount;
+        cats[found].total += list->item[i].amount;
+        grand += list->item[i].amount;
 
-        if (list[i].amount > list[biggest].amount)
+        if (list->item[i].amount > list->item[biggest].amount)
         {
             biggest = i;
         }
@@ -564,11 +565,13 @@ void showtotal(const struct expense list[], int count)
     }
 
     printf("------------------------------------------------------------\n");
-    printf("%-15s %5d %10.2f\n", "TOTAL", count, grand);
+    printf("%-15s %5d %10.2f\n", "TOTAL", list->count, grand);
 
-    printf("\nAverage per expense: %.2f\n", grand / count);
+    printf("\nAverage per expense: %.2f\n", grand / list->count);
 
-    printf("Biggest expense ID %d, %.2f (%s)\n", list[biggest].id, list[biggest].amount, list[biggest].category);
+    printf("Biggest expense ID %d, %.2f (%s)\n", list->item[biggest].id, list->item[biggest].amount, list->item[biggest].category);
+
+    free(cats);
 }
 
 void printMenu(void)
