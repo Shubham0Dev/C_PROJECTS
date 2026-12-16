@@ -3,7 +3,6 @@
 #include <string.h>
 #include <ctype.h>
 
-#define MAX_EXPENSES 100
 #define FILE_NAME "expenses.txt"
 #define INITIAL_CAPACITY 4
 
@@ -246,7 +245,7 @@ int loadExpenses(struct expenseList *list)
 
     if (fp == NULL)
     {
-        return 0;
+        return 1;
     }
 
     while (fgets(line, sizeof(line), fp) != NULL)
@@ -322,6 +321,11 @@ int addExpense(struct expenseList *list, int id)
     }
     removePipes(e.note);
 
+    if (!ensureCapacity(list))
+    {
+        return -1;
+    }
+
     list->item[list->count] = e;
     list->count++;
     return 1;
@@ -342,7 +346,7 @@ void viewExpenses(const struct expenseList *list)
 {
     if (list->count == 0)
     {
-        printf("**NO EXPENSES YET***");
+        printf("\n***NO EXPENSES YET***\n");
         return;
     }
 
@@ -353,7 +357,7 @@ void viewExpenses(const struct expenseList *list)
         printRow(list->item[i]);
     }
 
-    printf("Total expenses : %d", list->count);
+    printf("\nTotal expenses : %d\n", list->count);
 }
 
 int readId(void)
@@ -509,6 +513,12 @@ void showtotal(const struct expenseList *list)
 
     struct categoryTotal *cats = malloc(list->count * sizeof(struct categoryTotal));
 
+    if (cats == NULL)
+    {
+        printf("Out of memory.\n");
+        return;
+    }
+
     int catcount = 0;
     double grand = 0;
     int biggest = 0;
@@ -645,13 +655,19 @@ int main()
 
                 else
                 {
-                    printf("Expense added, but could not save the file.");
+                    printf("Expense added, but could not save the file.\n");
                 }
             }
 
             else if (result == 0)
             {
                 printf("\nInput ended. Exiting.\n");
+                choice = 0;
+            }
+
+            else
+            {
+                printf("\nOut of memory. Exiting.\n");
                 choice = 0;
             }
         }
@@ -677,7 +693,7 @@ int main()
 
                 else
                 {
-                    printf("could not be save the file.\n");
+                    printf("could not save the file.\n");
                 }
             }
         }
@@ -694,5 +710,6 @@ int main()
     }
 
     printf("Goodbye!\n");
+    freeList(&list);
     return 0;
 }
