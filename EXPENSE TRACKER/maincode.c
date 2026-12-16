@@ -389,47 +389,48 @@ int findIndexById(const struct expenseList *list, int id)
     return -1;
 }
 
-int deleteExpense(struct expense list[], int count)
+int deleteExpense(struct expenseList *list)
 {
     char answer[10];
 
-    if (count == 0)
+    if (list->count == 0)
     {
         printf("Nothing to delete.\n");
-        return count;
+        return 0;
     }
 
-    viewExpenses(list, count);
+    viewExpenses(list);
 
     int id = readId();
-    int index = findIndexById(list, count, id);
+    int index = findIndexById(list, id);
 
     if (index == -1)
     {
         printf("No expense with that ID.\n");
-        return count;
+        return 0;
     }
 
     printf("You are about to delete:\n");
     printTableHeader();
-    printRow(list[index]);
+    printRow(list->item[index]);
 
     printf("Do you want to delete this expense (y/n): ");
 
     if (!readLine(answer, sizeof(answer)) || (answer[0] != 'y' && answer[0] != 'Y'))
     {
         printf("Canceled.\n");
-        return count;
+        return 0;
     }
 
-    for (int i = index; i < count - 1; i++)
+    for (int i = index; i < list->count - 1; i++)
     {
-        list[i] = list[i + 1];
+        list->item[i] = list->item[i + 1];
     }
 
+    list->count--;
     printf("Expense deleted.\n");
 
-    return count - 1;
+    return 1;
 }
 
 void toLowerText(char text[])
