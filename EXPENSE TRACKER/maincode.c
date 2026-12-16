@@ -441,7 +441,7 @@ void toLowerText(char text[])
     }
 }
 
-void searchExpenses(const struct expense list[], int count)
+void searchExpenses(const struct expenseList *list)
 {
     char keyword[20];
     int found = 0;
@@ -454,10 +454,10 @@ void searchExpenses(const struct expense list[], int count)
 
     toLowerText(keyword);
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < list->count; i++)
     {
         char category[20];
-        strcpy(category, list[i].category);
+        strcpy(category, list->item[i].category);
         toLowerText(category);
 
         if (strstr(category, keyword) != NULL)
@@ -468,9 +468,9 @@ void searchExpenses(const struct expense list[], int count)
                 printTableHeader();
             }
 
-            printRow(list[i]);
+            printRow(list->item[i]);
             found++;
-            total += list[i].amount;
+            total += list->item[i].amount;
         }
     }
 
