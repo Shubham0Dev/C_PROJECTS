@@ -239,19 +239,17 @@ int saveExpenses(const struct expenseList *list)
     return 1;
 }
 
-int loadExpenses(struct expense list[], int max)
+int loadExpenses(struct expenseList *list)
 {
     FILE *fp = fopen(FILE_NAME, "r");
+    char line[200];
 
     if (fp == NULL)
     {
         return 0;
     }
 
-    int count = 0;
-    char line[200];
-
-    while (count < max && fgets(line, sizeof(line), fp) != NULL)
+    while (fgets(line, sizeof(line), fp) != NULL)
     {
         struct expense e;
         e.note[0] = '\0';
@@ -262,13 +260,19 @@ int loadExpenses(struct expense list[], int max)
 
         if (n >= 4 && isValidDate(e.date) && e.amount > 0)
         {
-            list[count] = e;
-            count++;
+            if (!ensureCapacity(list))
+            {
+                fclose(fp);
+                return 0;
+            }
+
+            list->item[list->count] = e;
+            list->count++;
         }
     }
 
     fclose(fp);
-    return count;
+    return 1;
 }
 
 int getNextId(const struct expense list[], int count)
