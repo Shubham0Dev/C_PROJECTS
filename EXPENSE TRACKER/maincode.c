@@ -338,9 +338,9 @@ void printRow(struct expense e)
     printf("%-4d %-12s %-21s %10.2lf  %s\n", e.id, e.date, e.category, e.amount, e.note);
 }
 
-void viewExpenses(const struct expense list[], int count)
+void viewExpenses(const struct expenseList *list)
 {
-    if (count == 0)
+    if (list->count == 0)
     {
         printf("**NO EXPENSES YET***");
         return;
@@ -348,12 +348,12 @@ void viewExpenses(const struct expense list[], int count)
 
     printTableHeader();
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < list->count; i++)
     {
-        printRow(list[i]);
+        printRow(list->item[i]);
     }
 
-    printf("Total expenses : %d", count);
+    printf("Total expenses : %d", list->count);
 }
 
 int readId(void)
