@@ -788,7 +788,7 @@ void showtotal(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            printf(k < filled ? "#" : ".");
+            putchar(k < filled ? "#" : ".");
         }
 
         printf("\n");
