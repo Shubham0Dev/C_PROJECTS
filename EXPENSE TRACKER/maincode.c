@@ -555,6 +555,79 @@ int compareDate(const void *a, const void *b)
     return x->id - y->id;
 }
 
+int compareCategory(const void *a, const void *b)
+{
+    struct expense *x = a;
+    struct expense *y = b;
+
+    int result = compareIgnoreCase(x, y);
+
+    if (result != 0)
+    {
+        return result;
+    }
+
+    return x->id - y->id;
+}
+
+void showSorted(const struct expenseList *list)
+{
+    char line[20];
+    int choice;
+
+    if (list->count == 0)
+    {
+        printf("\nNo expense added yet.\n");
+        return;
+    }
+
+    printf("\nSort by:\n");
+    printf("1. Amount (High to Low)\n");
+    printf("2. Date (Newest to oldest)\n");
+    printf("3. Catogory (A to Z)\n");
+    printf("> Chose: ");
+
+    if (!readLine(line, sizeof(line)) || sscanf(line, "%d", choice) != 1 || choice < 1 || choice > 3)
+    {
+        printf("Invalid choice\n");
+        return;
+    }
+
+    struct expense *copy = malloc(list->count * sizeof(struct expense));
+
+    if (copy == NULL)
+    {
+        printf("Out of memory\n");
+        return;
+    }
+
+    memcpy(copy, list->item, list->count * sizeof(struct expense));
+
+    if (choice == 1)
+    {
+        qsort(copy, list->count, sizeof(struct expense), compareAmount);
+    }
+
+    else if (choice == 2)
+    {
+        qsort(copy, list->count, sizeof(struct expense), compareDate);
+    }
+
+    else
+    {
+        qsort(copy, list->count, sizeof(struct expense), compareCategory);
+    }
+
+    printTableHeader();
+
+    for (int i = 0; i < list->count; i++)
+    {
+        printRow(copy[i]);
+    }
+
+    free(copy);
+}
+
 void showtotal(const struct expenseList *list)
 {
     if (list->count == 0)
