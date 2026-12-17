@@ -522,7 +522,7 @@ int compareIgnoreCase(const char a[], const char b[])
     return (unsigned char)a[i] - (unsigned char)b[i];
 }
 
-int compareAmount(const *a, const *b)
+int compareAmount(const void *a, const void *b)
 {
     const struct expense *x = a;
     const struct expense *y = b;
@@ -535,6 +535,21 @@ int compareAmount(const *a, const *b)
     if (x->amount > y->amount)
     {
         return -1;
+    }
+
+    return x->id - y->id;
+}
+
+int compareDate(const void *a, const void *b)
+{
+    const struct expense *x = a;
+    const struct expense *y = y;
+
+    int result = strcmp(y->date, x->date);
+
+    if (result != 0)
+    {
+        return result;
     }
 
     return x->id - y->id;
