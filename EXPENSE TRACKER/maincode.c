@@ -22,6 +22,13 @@ struct categoryTotal
     double total;
 };
 
+struct monthTotal
+{
+    char month[8];
+    int count;
+    double total;
+};
+
 struct expenseList
 {
     struct expense *item;
@@ -628,6 +635,94 @@ void showSorted(const struct expenseList *list)
     free(copy);
 }
 
+int compareMonth(const void *a, const void *b)
+{
+    struct monthTotal *x = a;
+    struct monthTotal *y = b;
+
+    return strcmp(x->month, y->month);
+}
+
+void showMonthly(const struct expenseList *list)
+{
+    if (list->count == 0)
+    {
+        printf("\nNo espenses added yet.\n");
+        return;
+    }
+
+    struct monthTotal *months = malloc(list->count * sizeof(struct monthTotal));
+
+    if (months == NULL)
+    {
+        printf("Out of memory.\n");
+    }
+
+    int monthcount = 0;
+
+    for (int i = 0; i < list->count; i++)
+    {
+        int found = -1;
+
+        for (int j = 0; j < monthcount; j++)
+        {
+            if (strncmp(months[j].month, list->item[i].date, 7) == 0)
+            {
+                found = j;
+                break;
+            }
+        }
+
+        if (found == -1)
+        {
+            strncpy(months[monthcount].month, list->item[i].date, 7);
+            months[monthcount].month[7] = '\0';
+            months[monthcount].count = 0;
+            months[monthcount].total = 0;
+            found = monthcount;
+            monthcount++;
+        }
+
+        months[found].count++;
+        months[found].total += list->item[i].amount;
+    }
+
+    qsort(months, monthcount, sizeof(struct monthTotal), compareMonth);
+
+    double highest = 0;
+    int highestindex = 0;
+
+    for (int j = 0; j < monthcount; j++)
+    {
+        if (months[j].total > highest)
+        {
+            highest = months[j].total;
+            highestindex = j;
+        }
+    }
+
+    printf("\n--- MONTHLY SUMMARY ---\n");
+    printf("%-9s %5s %10s\n", "MONTH", "COUNT", "TOTAL");
+
+    for (int j = 0; j < monthcount; j++)
+    {
+        int filled = (int)(months[j].total / highest * 20 + 0.5);
+
+        pritf("%-9s, %5d, %10.2f", months[j].month, months[j].count, months[j].total);
+
+        for (int k = 0; k < 20; k++)
+        {
+            putchar(k < filled ? "#" : ".");
+        }
+
+        printf("\n");
+    }
+
+    printf("\nHigest spending month: %s (%.2f)\n", months[highestindex].month, highest);
+
+    free(months);
+}
+
 void showtotal(const struct expenseList *list)
 {
     if (list->count == 0)
@@ -717,6 +812,8 @@ void printMenu(void)
     printf("3. Search by category\n");
     printf("4. Delete expense\n");
     printf("5. Show total\n");
+    printf("6. Short expenses\n");
+    printf("7. Monthly summary\n");
     printf("0. Exit\n");
     printf("> Choose: ");
 }
@@ -826,6 +923,16 @@ int main()
         else if (choice == 5)
         {
             showtotal(&list);
+        }
+
+        else if (choice == 6)
+        {
+            showSorted(&list);
+        }
+
+        else if (choice == 6)
+        {
+            showMonthly(&list);
         }
 
         else if (choice != 0)
