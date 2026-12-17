@@ -503,6 +503,25 @@ int equalIgnoreCase(const char a[], const char b[])
     return a[i] == b[i];
 }
 
+int compareIgnoreCase(const char a[], const char b[])
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0')
+    {
+        int ca = tolower((unsigned char)a[i]);
+        int cb = tolower((unsigned char)b[i]);
+
+        if (ca != cb)
+        {
+            return ca - cb;
+        }
+        i++;
+    }
+
+    return (unsigned char)a[i] - (unsigned char)b[i];
+}
+
 void showtotal(const struct expenseList *list)
 {
     if (list->count == 0)
