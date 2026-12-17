@@ -522,6 +522,24 @@ int compareIgnoreCase(const char a[], const char b[])
     return (unsigned char)a[i] - (unsigned char)b[i];
 }
 
+int compareAmount(const *a, const *b)
+{
+    const struct expense *x = a;
+    const struct expense *y = b;
+
+    if (x->amount < y->amount)
+    {
+        return 1;
+    }
+
+    if (x->amount > y->amount)
+    {
+        return -1;
+    }
+
+    return x->id - y->id;
+}
+
 void showtotal(const struct expenseList *list)
 {
     if (list->count == 0)
