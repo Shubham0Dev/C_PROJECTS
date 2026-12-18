@@ -384,7 +384,7 @@ void printTableHeader(void)
 
 void printRow(struct expense e)
 {
-    printf("%-4d %-12s %-21s %10.2lf  %s\n", e.id, e.date, e.category, e.amount, e.note);
+    printf("%-4d %-12s %-21s " GREEN "%10.2lf" RESET "  %s\n", e.id, e.date, e.category, e.amount, e.note);
 }
 
 void viewExpenses(const struct expenseList *list)
@@ -397,10 +397,21 @@ void viewExpenses(const struct expenseList *list)
 
     printTableHeader();
 
+    double grand = 0;
+
+    for (int i = 0; i < list->count; i++)
+    {
+        grand += list->item[i].amount;
+    }
+
     for (int i = 0; i < list->count; i++)
     {
         printRow(list->item[i]);
     }
+
+    printf("-----------------------------------------------------------\n");
+
+    printf("%-4s " YELLOW "%41.2f" RESET "", "TOTAL", grand);
 
     printf(GREEN "\nTotal expenses : %d\n" RESET, list->count);
 }
@@ -747,11 +758,11 @@ void showMonthly(const struct expenseList *list)
     {
         int filled = (int)(months[j].total / highest * 20 + 0.5);
 
-        printf("%-9s, %5d, %10.2f", months[j].month, months[j].count, months[j].total);
+        printf("%-9s %5d " GREEN "%10.2f" RESET "  ", months[j].month, months[j].count, months[j].total);
 
         for (int k = 0; k < 20; k++)
         {
-            printf(k < filled ? "█" : "░");
+            printf(k < filled ? CYAN "█" RESET : "░");
         }
 
         printf("\n");
@@ -823,18 +834,18 @@ void showtotal(const struct expenseList *list)
         int percent = (int)(share * 100 + 0.5);
         int filled = (int)(share * 20 + 0.5);
 
-        printf("%-15s %5d %10.2f %5d%%  ", cats[j].name, cats[j].count, cats[j].total, percent);
+        printf("%-15s %5d " GREEN "%10.2f" RESET " %5d%%  ", cats[j].name, cats[j].count, cats[j].total, percent);
 
         for (int k = 0; k < 20; k++)
         {
-            printf(k < filled ? "█" : "░");
+            printf(k < filled ? CYAN "█" RESET : "░");
         }
 
         printf("\n");
     }
 
     printf("------------------------------------------------------------\n");
-    printf("%-15s %5d %10.2f\n", "TOTAL", list->count, grand);
+    printf("%-15s %5d " YELLOW "%10.2f\n" RESET "", "TOTAL", list->count, grand);
 
     printf("\nAverage per expense: %.2f\n", grand / list->count);
 
