@@ -2,9 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#ifdef _WIN32
+#include <window.h>
+#endif
 
 #define FILE_NAME "expenses.txt"
 #define INITIAL_CAPACITY 4
+
+#define BOX_WIDTH 38
+
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define CYAN "\033[36m"
+#define BOLD "\033[1m"
+#define RESET "\033[0m"
 
 struct expense
 {
@@ -35,6 +47,32 @@ struct expenseList
     int count;
     int capacity;
 };
+
+void setupConsole(void)
+{
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    GetConsoleMode(h, &mode);
+    SetConsoleMode(h, mode | 0x0004);
+#endif
+}
+
+void printOk(const char message[])
+{
+    printf(GREEN "%s\n" RESET, message);
+}
+
+void printWarn(const char *message)
+{
+    printf(YELLOW "%s\n" RESET, message);
+}
+
+void printErr(const char *message)
+{
+    printf(RED "%s\n" RESET, message);
+}
 
 int readLine(char buffer[], int size)
 {
@@ -123,7 +161,7 @@ int readText(const char prompt[], char buffer[], int size)
             return 1;
         }
 
-        printf("This cannot be empty.\n");
+        printWarn("This cannot be empty.");
     }
 }
 
@@ -143,7 +181,7 @@ int readDate(char date[], int size)
             return 1;
         }
 
-        printf("Invalid date. Example: 2026-12-05\n");
+        printErr("Invalid date. Example: 2026-12-05");
     }
 }
 
@@ -167,7 +205,7 @@ double readAmount(void)
             return value;
         }
 
-        printf("Invalid amount. Enter a positive or a valid number, e.g. 120.5\n");
+        printErr("Invalid amount. Enter a positive or a valid number, e.g. 120.5");
     }
 }
 
@@ -353,7 +391,7 @@ void viewExpenses(const struct expenseList *list)
 {
     if (list->count == 0)
     {
-        printf("\n***NO EXPENSES YET***\n");
+        printWarn("\n***NO EXPENSES YET***");
         return;
     }
 
@@ -364,7 +402,7 @@ void viewExpenses(const struct expenseList *list)
         printRow(list->item[i]);
     }
 
-    printf("\nTotal expenses : %d\n", list->count);
+    printf(GREEN "\nTotal expenses : %d\n" RESET, list->count);
 }
 
 int readId(void)
@@ -406,7 +444,7 @@ int deleteExpense(struct expenseList *list)
 
     if (list->count == 0)
     {
-        printf("Nothing to delete.\n");
+        printWarn("Nothing to delete.");
         return 0;
     }
 
@@ -417,7 +455,7 @@ int deleteExpense(struct expenseList *list)
 
     if (index == -1)
     {
-        printf("No expense with that ID.\n");
+        printWarn("No expense with that ID.");
         return 0;
     }
 
@@ -425,7 +463,7 @@ int deleteExpense(struct expenseList *list)
     printTableHeader();
     printRow(list->item[index]);
 
-    printf("Do you want to delete this expense (y/n): ");
+    printf(YELLOW "Do you want to delete this expense (y/n): " RESET);
 
     if (!readLine(answer, sizeof(answer)) || (answer[0] != 'y' && answer[0] != 'Y'))
     {
@@ -439,7 +477,7 @@ int deleteExpense(struct expenseList *list)
     }
 
     list->count--;
-    printf("Expense deleted.\n");
+    printOk("Expense deleted.");
 
     return 1;
 }
@@ -487,11 +525,11 @@ void searchExpenses(const struct expenseList *list)
 
     if (found == 0)
     {
-        printf("No expenses found for the category. \n");
+        printWarn("No expenses found for the category.");
     }
 
     else
-        printf("\n Found %d expenses, total amount: %.2f", found, total);
+        printf(GREEN "\n Found %d expenses, total amount: %.2f" RESET, found, total);
 }
 
 int equalIgnoreCase(const char a[], const char b[])
@@ -588,7 +626,7 @@ void showSorted(const struct expenseList *list)
         return;
     }
 
-    printf("\nSort by:\n");
+    printf(CYAN "\n--- SORT EXPENSES ---\n" RESET);
     printf("1. Amount (High to Low)\n");
     printf("2. Date (Newest to oldest)\n");
     printf("3. Category (A to Z)\n");
@@ -604,7 +642,7 @@ void showSorted(const struct expenseList *list)
 
     if (copy == NULL)
     {
-        printf("Out of memory\n");
+        printErr("Out of memory");
         return;
     }
 
@@ -713,7 +751,7 @@ void showMonthly(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            putchar(k < filled ? '#' : '.');
+            printf(k < filled ? "█" : "░");
         }
 
         printf("\n");
@@ -789,7 +827,7 @@ void showtotal(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            putchar(k < filled ? '#' : '.');
+            printf(k < filled ? "█" : "░");
         }
 
         printf("\n");
@@ -805,17 +843,47 @@ void showtotal(const struct expenseList *list)
     free(cats);
 }
 
+void printBoxEdge(const char *left, const char *right)
+{
+    printf(CYAN "%s", left);
+
+    for (int i = 0; i < BOX_WIDTH; i++)
+    {
+        printf("═");
+    }
+
+    printf("%s\n" RESET, right);
+}
+
+void printBoxLine(const char text[])
+{
+    printf(CYAN "║" RESET "  %-36s" CYAN "║\n" RESET, text);
+}
+
+void printBoxCenter(const char text[])
+{
+    int len = strlen(text);
+    int left = (BOX_WIDTH - len) / 2;
+    int right = BOX_WIDTH - len - left;
+
+    printf(CYAN "║" RESET BOLD "%*s%s%*s" RESET CYAN "║\n" RESET, left, "", text, right, "");
+}
+
 void printMenu(void)
 {
-    printf("\n--- EXPENSE TRACKER ---\n");
-    printf("1. Add expenses\n");
-    printf("2. View all expenses\n");
-    printf("3. Search by category\n");
-    printf("4. Delete expense\n");
-    printf("5. Show total\n");
-    printf("6. Sort expenses\n");
-    printf("7. Monthly summary\n");
-    printf("0. Exit\n");
+    printf("\n");
+    printBoxEdge("╔", "╗");
+    printBoxCenter("EXPENSE TRACKER");
+    printBoxEdge("╠", "╣");
+    printBoxLine("1. Add expenses");
+    printBoxLine("2. View all expenses");
+    printBoxLine("3. Search by category");
+    printBoxLine("4. Delete expense");
+    printBoxLine("5. Show total");
+    printBoxLine("6. Sort expenses");
+    printBoxLine("7. Monthly summary");
+    printBoxLine("0. Exit");
+    printBoxEdge("╚", "╝");
     printf("> Choose: ");
 }
 
@@ -838,6 +906,8 @@ int readChoice(void)
 
 int main()
 {
+    setupConsole();
+
     struct expenseList list;
     int choice = -1;
 
@@ -873,7 +943,7 @@ int main()
 
                 if (saveExpenses(&list))
                 {
-                    printf("Expense added!\n");
+                    printOk("Expense added!");
                 }
 
                 else
@@ -911,7 +981,7 @@ int main()
             {
                 if (saveExpenses(&list))
                 {
-                    printf("Changes saved.\n");
+                    printOk("Changes saved.");
                 }
 
                 else
