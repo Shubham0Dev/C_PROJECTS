@@ -59,6 +59,11 @@ void setupConsole(void)
 #endif
 }
 
+void clearScreen(void)
+{
+    printf("\033[2J\033[H");
+}
+
 void printOk(const char message[])
 {
     printf(GREEN "%s\n" RESET, message);
@@ -96,6 +101,14 @@ int readLine(char buffer[], int size)
     }
 
     return 1;
+}
+
+void waitForEnter(void)
+{
+    char line[10];
+
+    printf("\n\nPress Enter to return to the manu...");
+    readLine(line, sizeof(line));
 }
 
 int isValidDate(const char date[])
@@ -880,8 +893,11 @@ void printBoxCenter(const char text[])
     printf(CYAN "║" RESET BOLD "%*s%s%*s" RESET CYAN "║\n" RESET, left, "", text, right, "");
 }
 
-void printMenu(void)
+void printMenu(int count)
 {
+    char status[40];
+    snprintf(status, sizeof(status), "Saved expense: %d", count);
+
     printf("\n");
     printBoxEdge("╔", "╗");
     printBoxCenter("EXPENSE TRACKER");
@@ -894,6 +910,8 @@ void printMenu(void)
     printBoxLine("6. Sort expenses");
     printBoxLine("7. Monthly summary");
     printBoxLine("0. Exit");
+    printBoxEdge("╠", "╣");
+    printBoxLine(status);
     printBoxEdge("╚", "╝");
     printf("> Choose: ");
 }
@@ -937,12 +955,12 @@ int main()
 
     int nextId = getNextId(&list);
 
-    printf("Loaded %d expenses from %s\n", list.count, FILE_NAME);
-
     while (choice != 0)
     {
-        printMenu();
+        clearScreen();
+        printMenu(list.count);
         choice = readChoice();
+        clearScreen();
 
         if (choice == 1)
         {
@@ -1017,9 +1035,14 @@ int main()
             showMonthly(&list);
         }
 
-        else if (choice != 0)
+        else
         {
             printf("Invalid choice, Try again\n");
+        }
+
+        if (choice != 0)
+        {
+            waitForEnter();
         }
     }
 
