@@ -3,7 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 #ifdef _WIN32
-#include <window.h>
+#include <windows.h>
 #endif
 
 #define FILE_NAME "expenses.txt"
@@ -353,6 +353,8 @@ int addExpense(struct expenseList *list, int id)
 
     e.id = id;
 
+    printf(CYAN "\n--- ADD EXPENSE ---\n" RESET);
+
     if (!readDate(e.date, sizeof(e.date)))
     {
         return 0;
@@ -520,6 +522,8 @@ void searchExpenses(const struct expenseList *list)
     int found = 0;
     double total = 0;
 
+    printf(CYAN "\n-- SEARCH --\n" RESET);
+
     if (!readText("Category to search: ", keyword, sizeof(keyword)))
     {
         return;
@@ -547,13 +551,15 @@ void searchExpenses(const struct expenseList *list)
         }
     }
 
+    printf("-----------------------------------------------------------\n");
+
     if (found == 0)
     {
         printWarn("No expenses found for the category.");
     }
 
     else
-        printf(GREEN "\n Found %d expenses, total amount: %.2f" RESET, found, total);
+        printf(GREEN "\n Found %d expenses, total amount: " YELLOW "%.2f" RESET "" RESET, found, total);
 }
 
 int equalIgnoreCase(const char a[], const char b[])
@@ -694,6 +700,7 @@ void showSorted(const struct expenseList *list)
         printRow(copy[i]);
     }
 
+    printf("-----------------------------------------------------------\n");
     free(copy);
 }
 
@@ -709,7 +716,7 @@ void showMonthly(const struct expenseList *list)
 {
     if (list->count == 0)
     {
-        printf("\nNo espenses added yet.\n");
+        printf("\nNo expenses added yet.\n");
         return;
     }
 
@@ -753,14 +760,14 @@ void showMonthly(const struct expenseList *list)
     qsort(months, monthcount, sizeof(struct monthTotal), compareMonth);
 
     double highest = 0;
-    int highestindex = 0;
+    int highestIndex = 0;
 
     for (int j = 0; j < monthcount; j++)
     {
         if (months[j].total > highest)
         {
             highest = months[j].total;
-            highestindex = j;
+            highestIndex = j;
         }
     }
 
@@ -775,13 +782,12 @@ void showMonthly(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            printf(k < filled ? CYAN "█" RESET : "░");
+            printf(k < filled ? CYAN "█" RESET : CYAN "░");
         }
-
-        printf("\n");
+        printf(RESET "\n");
     }
 
-    printf("\nHighest spending month: %s (%.2f)\n", months[highestindex].month, highest);
+    printf("\nHighest spending month: " YELLOW "%s" RESET "(" GREEN "%.2f" RESET ")\n", months[highestIndex].month, highest);
 
     free(months);
 }
@@ -838,7 +844,7 @@ void showtotal(const struct expenseList *list)
         }
     }
 
-    printf("\n--- TOTALS ---\n");
+    printf(CYAN "\n--- TOTALS BY CATEGORY ---\n" RESET);
     printf("%-15s %5s %10s %6s\n", "CATEGORY", "COUNT", "TOTAL", "SHARE");
 
     for (int j = 0; j < catcount; j++)
@@ -851,18 +857,18 @@ void showtotal(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            printf(k < filled ? CYAN "█" RESET : "░");
+            printf(k < filled ? CYAN "█" RESET : CYAN "░");
         }
 
-        printf("\n");
+        printf(RESET "\n");
     }
 
     printf("------------------------------------------------------------\n");
     printf("%-15s %5d " YELLOW "%10.2f\n" RESET "", "TOTAL", list->count, grand);
 
-    printf("\nAverage per expense: %.2f\n", grand / list->count);
+    printf("\nAverage per expense: " YELLOW "%.2f\n" RESET "", grand / list->count);
 
-    printf("Biggest expense ID %d, %.2f (%s)\n", list->item[biggest].id, list->item[biggest].amount, list->item[biggest].category);
+    printf("Biggest expense ID %d, " YELLOW "%.2f" RESET " (%s)\n", list->item[biggest].id, list->item[biggest].amount, list->item[biggest].category);
 
     free(cats);
 }
@@ -1035,7 +1041,7 @@ int main()
             showMonthly(&list);
         }
 
-        else
+        else if (choice != 0)
         {
             printf("Invalid choice, Try again\n");
         }
@@ -1046,6 +1052,7 @@ int main()
         }
     }
 
+    printf(GREEN "\nsaved %d expenses to %s\n" RESET, list.count, FILE_NAME);
     printf("Goodbye!\n");
     freeList(&list);
     return 0;
