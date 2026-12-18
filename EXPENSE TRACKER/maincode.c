@@ -487,7 +487,7 @@ void searchExpenses(const struct expenseList *list)
 
     if (found == 0)
     {
-        printf("No expenses found for thar category. \n");
+        printf("No expenses found for the category. \n");
     }
 
     else
@@ -550,7 +550,7 @@ int compareAmount(const void *a, const void *b)
 int compareDate(const void *a, const void *b)
 {
     const struct expense *x = a;
-    const struct expense *y = y;
+    const struct expense *y = b;
 
     int result = strcmp(y->date, x->date);
 
@@ -564,10 +564,10 @@ int compareDate(const void *a, const void *b)
 
 int compareCategory(const void *a, const void *b)
 {
-    struct expense *x = a;
-    struct expense *y = b;
+    const struct expense *x = a;
+    const struct expense *y = b;
 
-    int result = compareIgnoreCase(x, y);
+    int result = compareIgnoreCase(x->category, y->category);
 
     if (result != 0)
     {
@@ -591,10 +591,10 @@ void showSorted(const struct expenseList *list)
     printf("\nSort by:\n");
     printf("1. Amount (High to Low)\n");
     printf("2. Date (Newest to oldest)\n");
-    printf("3. Catogory (A to Z)\n");
-    printf("> Chose: ");
+    printf("3. Category (A to Z)\n");
+    printf("> Choose: ");
 
-    if (!readLine(line, sizeof(line)) || sscanf(line, "%d", choice) != 1 || choice < 1 || choice > 3)
+    if (!readLine(line, sizeof(line)) || sscanf(line, "%d", &choice) != 1 || choice < 1 || choice > 3)
     {
         printf("Invalid choice\n");
         return;
@@ -637,8 +637,8 @@ void showSorted(const struct expenseList *list)
 
 int compareMonth(const void *a, const void *b)
 {
-    struct monthTotal *x = a;
-    struct monthTotal *y = b;
+    const struct monthTotal *x = a;
+    const struct monthTotal *y = b;
 
     return strcmp(x->month, y->month);
 }
@@ -656,6 +656,7 @@ void showMonthly(const struct expenseList *list)
     if (months == NULL)
     {
         printf("Out of memory.\n");
+        return;
     }
 
     int monthcount = 0;
@@ -708,17 +709,17 @@ void showMonthly(const struct expenseList *list)
     {
         int filled = (int)(months[j].total / highest * 20 + 0.5);
 
-        pritf("%-9s, %5d, %10.2f", months[j].month, months[j].count, months[j].total);
+        printf("%-9s, %5d, %10.2f", months[j].month, months[j].count, months[j].total);
 
         for (int k = 0; k < 20; k++)
         {
-            putchar(k < filled ? "#" : ".");
+            putchar(k < filled ? '#' : '.');
         }
 
         printf("\n");
     }
 
-    printf("\nHigest spending month: %s (%.2f)\n", months[highestindex].month, highest);
+    printf("\nHighest spending month: %s (%.2f)\n", months[highestindex].month, highest);
 
     free(months);
 }
@@ -788,7 +789,7 @@ void showtotal(const struct expenseList *list)
 
         for (int k = 0; k < 20; k++)
         {
-            putchar(k < filled ? "#" : ".");
+            putchar(k < filled ? '#' : '.');
         }
 
         printf("\n");
@@ -812,7 +813,7 @@ void printMenu(void)
     printf("3. Search by category\n");
     printf("4. Delete expense\n");
     printf("5. Show total\n");
-    printf("6. Short expenses\n");
+    printf("6. Sort expenses\n");
     printf("7. Monthly summary\n");
     printf("0. Exit\n");
     printf("> Choose: ");
@@ -930,7 +931,7 @@ int main()
             showSorted(&list);
         }
 
-        else if (choice == 6)
+        else if (choice == 7)
         {
             showMonthly(&list);
         }
